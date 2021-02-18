@@ -1,3 +1,10 @@
+### Before we get started...
+
+Some warnings:
+
+* This tournament environment has been put together in a short space of time and is still undergoing development. Please don't do weird things to crash it!
+* Please don't mine bitcoins inside the agents, any match taking too long to complete will be automatically killed.
+
 ## Computational resources
 
 Teams will be given access to temporary VM(s) which they can use to develop and train their agents. By default each team will be given access to one VM, however, if your team would like to get access to a more powerful or a different type of VM (e.g. VM with a GPU), please get in touch with your facilitator. Please bear in mind that we have a limited amount of cloud compute resources that were provided by The Turing.
