@@ -48,9 +48,16 @@ You should expect to receive your team's `token_name` and `token_value`.
 
 If you are submitting PELICAN agent, make sure that the docker image tag starts with `pelican_`, e.g. `pelican_latest`. Similarly, if you are submitting PANTHER agent, make sure that the docker image tag starts with `panther_`, e.g. `panther_latest`.
 
-### Testing the Docker image with your agent
+
+It is important to keep track of the tags being used by the team. As you will see in the next step, team can register multiple agents for the tournament. We would prefer to keep them < 5 for each category.
 
 ### Registering docker images for the tournament
+
+
+### Testing the Docker image with your agent
+
+- In the terminal window navigate to your team's `plark_ai_public` repository's main directory 
+
 
 ### Sending docker images for the tournament
 
