@@ -2,8 +2,9 @@
 
 Some warnings:
 
-* This tournament environment has been put together in a short space of time and is still undergoing development. Please don't do weird things to crash it!
-* Please don't mine bitcoins inside the agents, any match taking too long to complete will be automatically killed.
+:warning: This tournament environment has been put together in a short space of time and is still undergoing development. Please don't do weird things to crash it!
+
+:warning: Please don't mine bitcoins inside the agents, any match taking too long to complete will be automatically killed.
 
 ## Computational resources
 
