@@ -45,9 +45,19 @@ You should expect to receive your team's `token_name` and `token_value`.
 
 ### Building a Docker image with your agent
 
-- If you are submitting PELICAN agent, make sure that the docker image tag starts with `pelican_`, e.g. `pelican_latest`. Similarly, if you are submitting PANTHER agent, make sure that the docker image tag starts with `panther_`, e.g. `panther_latest`.
+- In the terminal window navigate to your team's `plark_ai_public` repository's main directory 
 
-- It is important to keep track of the tags being used by the team. As you will see in the next step, each team can register multiple agents for each daily tournament. However, we would prefer to keep this number to be < 5 for each category, in order to ensure that all matches finish on time.
+- `docker build -t turingrldsg.azurecr.io/<<TEAM_ID>>:<<tag>> -f Combatant/Dockerfile .`
+
+  - Here `<<TEAM_ID>>` is your team's name and `<<tag>>` is the tag which should reflect the agent type and its version. 
+
+  - If you are submitting PELICAN agent, make sure that the docker image tag starts with `pelican_`, e.g. `pelican_latest`. Similarly, if you are submitting PANTHER agent, make sure that the docker image tag starts with `panther_`, e.g. `panther_latest`.
+
+  - It is important to keep track of the tags being used by the team. As you will see in the next step, each team can register multiple agents for each daily tournament. However, we would prefer to keep this number to be < 5 for each category, in order to ensure that all matches finish on time.
+
+  > If you are using Unix/Mac, you might want to use the helper functions `make pelican_build` or `make panther_build` but make sure that you have the `RL_TEAM_ID` environmental variable set as your team's name. If you are not sure what it should be, please check with your facilitator. The format is "team_X" where X is your teams number, for example "team_1", "team_2", etc.
+
+- Make sure that you don't receive any errors. If you received errors, it is a good indication that your Docker container is not built correctly.
 
 ### Registering docker images for the tournament
 
