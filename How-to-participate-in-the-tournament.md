@@ -37,9 +37,9 @@ Tournaments will be organised daily in the evenings on every workday from 1 Marc
 
 ## :satellite: Submitting agent(s) to the tournament
 
-In order to submit agents to the tournament, each team needs to prepare them as Docker containers and push them to the tournament's container registry. We have prepare helper routines (Unix/Mac) which you might want to use.
+In order to submit agents to the tournament, each team needs to prepare them as Docker containers and push them to the tournament's container registry. We have prepared helper routines (Unix/Mac) which you might want to use.
 
-Before the event, each team will be given their private login credentials to a private container repository. Check with your facilitator if you haven't receive them.
+Before the event, each team will be given their private login credentials to a private container repository. Check with your facilitator if you haven't received them.
 
 You should expect to receive your team's `token_name` and `token_value`.
 
@@ -47,7 +47,7 @@ You should expect to receive your team's `token_name` and `token_value`.
 
 - If you are submitting PELICAN agent, make sure that the docker image tag starts with `pelican_`, e.g. `pelican_latest`. Similarly, if you are submitting PANTHER agent, make sure that the docker image tag starts with `panther_`, e.g. `panther_latest`.
 
-- It is important to keep track of the tags being used by the team. As you will see in the next step, team can register multiple agents for the tournament. We would prefer to keep them < 5 for each category.
+- It is important to keep track of the tags being used by the team. As you will see in the next step, each team can register multiple agents for each daily tournament. However, we would prefer to keep this number to be < 5 for each category, in order to ensure that all matches finish on time.
 
 ### Registering docker images for the tournament
 
