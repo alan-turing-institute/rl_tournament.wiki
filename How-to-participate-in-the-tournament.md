@@ -8,7 +8,7 @@ In order to get access to your VM please contact your team facilitator. You will
 
 The facilitator will provide you with an IP address and login name, which then can be used to ssh to your team's VM(s).
 
-> If you are not familiar with the public key cryptography, we would recommend you to read this [wiki page](https://en.wikipedia.org/wiki/Public-key_cryptography).
+> If you are not familiar with the public key cryptography, we would recommend you to consult this [wiki page](https://en.wikipedia.org/wiki/Public-key_cryptography).
 
 ### :cloud: Set-up on the VM(s)
 
