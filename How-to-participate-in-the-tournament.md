@@ -49,9 +49,9 @@ You should expect to receive your team's `token_name` and `token_value`.
 
 - `docker build -t turingrldsg.azurecr.io/<<TEAM_ID>>:<<tag>> -f Combatant/Dockerfile .`
 
-  - Here `<<TEAM_ID>>` is your team's name and `<<tag>>` is the tag which should reflect the agent type and its version. 
+  - Here `<<TEAM_ID>>` is your team's name and `<<tag>>` is the tag which should reflect the agent type and its version.
 
-  - If you are submitting PELICAN agent, make sure that the docker image tag starts with `pelican_`, e.g. `pelican_latest`. Similarly, if you are submitting PANTHER agent, make sure that the docker image tag starts with `panther_`, e.g. `panther_latest`.
+  - If you are submitting a PELICAN agent, make sure that the docker image tag starts with `pelican_`, e.g. `pelican_latest`. Similarly, if you are submitting a PANTHER agent, make sure that the docker image tag starts with `panther_`, e.g. `panther_latest`.
 
   - It is important to keep track of the tags being used by the team. As you will see in the next step, each team can register multiple agents for each daily tournament. However, we would prefer to keep this number to be < 5 for each category, in order to ensure that all matches finish on time.
 
@@ -59,25 +59,21 @@ You should expect to receive your team's `token_name` and `token_value`.
 
 - Make sure that you don't receive any errors. If you received errors, it is a good indication that your Docker container is not built correctly.
 
-### Registering docker images for the tournament
-
-
-
 ### Testing the Docker image with your agent
 
-- In the terminal window navigate to your team's `plark_ai_public` repository's main directory 
+- In the terminal window navigate to your the `plark_ai_public/` directory (the main directory of your team's fork of the repository), and run the following command to test your agent's docker image: 
 
 - `docker run turingrldsg.azurecr.io/<<TEAM_ID>>:<<tag>> Combatant/tests/test_combatant.sh`
 
-  - Here `<<TEAM_ID>>` is your team's name and `<<tag>>` is the tag which should reflect the agent type and its version. 
+  - Here `<<TEAM_ID>>` is your team's name and `<<tag>>` is the tag which should reflect the agent type and its version, e.g. "pelican_latest".
     
     > The format for `<<TEAM_ID>>` is "team_X" where X is your teams number, for example "team_1", "team_2", etc. If you are not sure what it should be, please check with your facilitator.
 
-- Make sure that you don't receive any errors. If you received errors, it is a good indication that your Docker container is not built correctly.
+- Make sure that you don't receive any errors. If you received errors, it is a good indication that your Docker container is not built correctly.  Please refer to the "Building a docker image with your agent" section above, and make sure you have followed all the instructions carefully.
 
-> If you are using Unix/Mac, you might want to use the helper functions `make pelican_test` or `make panther_test` but make sure that you have the `RL_TEAM_ID` environmental variable set as your team's name. If you are not sure what it should be, please check with your facilitator. The format is "team_X" where X is your teams number, for example "team_1", "team_2", etc.
+> If you are using Unix/Mac, you might want to use the helper functions `make pelican_test` or `make panther_test`.  Again, run these from the `plark_ai_public/` directory (the main directory of your team's fork of the repository). If using these commands, make sure that you have the `RL_TEAM_ID` environmental variable set as your team's name. If you are not sure what it should be, please check with your facilitator. The format is "team_X" where X is your teams number, for example "team_1", "team_2", etc.
 
-### Sending docker images for the tournament
+### Uploading docker images for the tournament
 
 - In the terminal window navigate to your team's `plark_ai_public` repository's main directory 
 
@@ -100,7 +96,7 @@ You should expect to receive your team's `token_name` and `token_value`.
     > Again, if you are using Unix/Mac, you might want to use the helper functions `make pelican_push` or `make panther_push` but make sure that you have the `RL_TEAM_ID` environmental variable set as your team's name. If you are not sure what it should be, please check with your facilitator. The format is "team_X" where X is your teams number, for example "team_1", "team_2", etc.
 
 
-
+### Registering docker images for the tournament
 
 
 
