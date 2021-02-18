@@ -1,24 +1,85 @@
-Participants will be split into `N` teams.
+## Computational resources
 
-- Each team will be given access to VM(s) which they can use to develop and train their agents.
+Teams will be given access to temporary VM(s) which they can use to develop and train their agents. By default each team will be given access to one VM, however, if your team would like to get access to a more powerful or a different type of VM (e.g. VM with a GPU), please get in touch with your facilitator. Please bear in mind that we have a limited amount of cloud compute resources that were provided by The Turing.
 
-By default each team will be given access to one VM, however, if your team would like to get access to more powerful or different type of VM, please get in touch with your facilitator. Please bear in mind that we have a limited amount of cloud compute resources that were kindly provided by The Turing.
+### :key: Accessing your team's VM(s)
 
-In order to get access to your VM please contact your team facilitator. You will be asked to provide a public ssh key which will be then used to authenticate and authorise your connection to your team's VMs. *If you are not familiar with the public key cryptography we would recommend you to read this [wiki page](https://en.wikipedia.org/wiki/Public-key_cryptography).
+In order to get access to your VM please contact your team facilitator. You will be asked to provide a public ssh key which will be then used to authenticate and authorise your connection to your team's VMs. 
 
-  - The VM will have preinstalled
+The facilitator will provide you with an IP address and login name, which then can be used to ssh to your team's VM(s).
 
-- PlarkAI source code
+> If you are not familiar with the public key cryptography, we would recommend you to read this [wiki page](https://en.wikipedia.org/wiki/Public-key_cryptography).
 
-https://github.com/alan-turing-institute/plark_ai_public
+### :cloud: Set-up on the VM(s)
 
-We recommend creating a fork for your team
+It is not possible for us to install all possible software and/or packages that the teams might use, therefore we kept the set up minimal and give the participants admins rights to the VMs so that they can configure them as they see fit.
 
-- How to develop and train PlarkAI
+- The VMs will have preinstalled
+  - Docker
 
-Instructions:
+### :computer: Local development
 
-- How to submit agents for the tournament
+Participants are free to develop and train agents on any platform that they see fit. However, they must be able to submit a valid docker image in order to participate in the tournament.
+
+## PlarkAI source code
+
+The source code can be found [here](https://github.com/alan-turing-institute/plark_ai_public). This is a slightly modified version of “The hunting of the PLARK” Artificial Intelligence (AI) testbed that has been developed by Montvieux. The changes are minimal - only to wrap agents into containers that can be used in the tournaments.
+
+When developing agents we recommend creating a fork of the source code and using version control. If needed, facilitators will create GitHub repositories for your team under the Alan Turing Institute account.
+
+## :pencil: How to develop and train PlarkAI
+
+Please follow Montvieux instructions on how to develop and train your agents. Instructions can be found [here](https://github.com/alan-turing-institute/plark_ai_public/blob/master/Documentation/Hunting_The_Plark.pdf)
+
+## :baseball: The Tournament
+
+Tournaments will be organised daily in the evenings on every workday from 1 March 2021 until 12 March 2021 by an automatic process. The results will be given in a form of a table for each day.
+
+## :satellite: Submitting agent(s) to the tournament
+
+In order to submit agents to the tournament, each team needs to prepare them as Docker containers and push them to the tournament's container registry. We have prepare helper routines (Unix/Mac) which you might want to use.
+
+Before the event, each team will be given their private login credentials to a private container repository. Check with your facilitator if you haven't receive them.
+
+You should expect to receive your team's `token_name` and `token_value`.
+
+
+### Building a Docker image with your agent
+
+If you are submitting PELICAN agent, make sure that the docker image tag starts with `pelican_`, e.g. `pelican_latest`. Similarly, if you are submitting PANTHER agent, make sure that the docker image tag starts with `panther_`, e.g. `panther_latest`.
+
+### Testing the Docker image with your agent
+
+### Registering docker images for the tournament
+
+### Sending docker images for the tournament
+
+- In the terminal window navigate to your team's `plark_ai_public` repository's main directory 
+
+- Make sure that you have logged in with the provided container registry credentials:
+
+  - `docker login turingrldsg.azurecr.io -u <<token_name>> -p <<token_value>>`
+
+    - Here `<<token_name>>` and `<<token_value>>` are your team's `token_name` and `token_value`.
+
+    - > If you are using Unix/Mac, you might want to utilise the helper function `make login` but make sure that you have `RL_TOKEN_NAME` and `RL_TOKEN` environmental variables set as your team's `token_name` and `token_value` respectively.
+
+- Push the image to the container registry
+
+  - `docker push turingrldsg.azurecr.io/<<TEAM_ID>>:<<tag>>`
+
+    - Here `<<TEAM_ID>>` is your team's name and `<<tag>>` is the tag which should reflect the agent type and its version. The format for `<<TEAM_ID>>` is "team_X" where X is your teams number, for example "team_1", "team_2", etc. If you are not sure what it should be, please check with your facilitator.
+
+    - For example, team_test would submit their panther agent using the following command `docker push turingrldsg.azurecr.io/team_test:panther_latest`
+
+
+    - > Again, if you are using Unix/Mac, you might want to use the helper functions `make pelican_push` or `make panther_push` but make sure that you have the `RL_TEAM_ID` environmental variable set as your team's name. If you are not sure what it should be, please check with your facilitator. The format is "team_X" where X is your teams number, for example "team_1", "team_2", etc.
+
+
+
+
+
+
 
 
 
