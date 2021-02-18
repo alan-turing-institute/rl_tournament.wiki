@@ -1,1 +1,1 @@
-Welcome to the rl_tournament wiki!
+Welcome to the DSG RL Tournament Wiki page!
