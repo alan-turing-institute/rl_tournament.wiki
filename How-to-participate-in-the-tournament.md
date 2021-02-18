@@ -106,7 +106,7 @@ You should expect to receive your team's `token_name` and `token_value`.
 
 ### Registering docker images for the tournament
 
-- Teams can register their agents by adding their image tags in the main 'rl_tournament' repository in the their team's txt file in the `teams` directory. Please check `teams_test.txt` for an example. 
+- Teams can register their agents by adding their image tags in the main 'rl_tournament' repository in the their team's txt file in the `teams` [directory](https://github.com/alan-turing-institute/rl_tournament/tree/alpha_test/teams). Please check `teams_test.txt` for an example. 
 
 - Unregistered agents (tags) will not be included in the daily tournaments.
 
