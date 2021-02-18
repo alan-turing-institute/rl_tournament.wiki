@@ -43,21 +43,29 @@ Before the event, each team will be given their private login credentials to a p
 
 You should expect to receive your team's `token_name` and `token_value`.
 
-
 ### Building a Docker image with your agent
 
-If you are submitting PELICAN agent, make sure that the docker image tag starts with `pelican_`, e.g. `pelican_latest`. Similarly, if you are submitting PANTHER agent, make sure that the docker image tag starts with `panther_`, e.g. `panther_latest`.
+- If you are submitting PELICAN agent, make sure that the docker image tag starts with `pelican_`, e.g. `pelican_latest`. Similarly, if you are submitting PANTHER agent, make sure that the docker image tag starts with `panther_`, e.g. `panther_latest`.
 
-
-It is important to keep track of the tags being used by the team. As you will see in the next step, team can register multiple agents for the tournament. We would prefer to keep them < 5 for each category.
+- It is important to keep track of the tags being used by the team. As you will see in the next step, team can register multiple agents for the tournament. We would prefer to keep them < 5 for each category.
 
 ### Registering docker images for the tournament
+
 
 
 ### Testing the Docker image with your agent
 
 - In the terminal window navigate to your team's `plark_ai_public` repository's main directory 
 
+- `docker run turingrldsg.azurecr.io/<<TEAM_ID>>:<<tag>> Combatant/tests/test_combatant.sh`
+
+  - Here `<<TEAM_ID>>` is your team's name and `<<tag>>` is the tag which should reflect the agent type and its version. 
+    
+    > The format for `<<TEAM_ID>>` is "team_X" where X is your teams number, for example "team_1", "team_2", etc. If you are not sure what it should be, please check with your facilitator.
+
+- Make sure that you don't receive any errors. If you received errors, it is a good indication that your Docker container is not built correctly.
+
+> If you are using Unix/Mac, you might want to use the helper functions `make pelican_test` or `make panther_test` but make sure that you have the `RL_TEAM_ID` environmental variable set as your team's name. If you are not sure what it should be, please check with your facilitator. The format is "team_X" where X is your teams number, for example "team_1", "team_2", etc.
 
 ### Sending docker images for the tournament
 
@@ -69,7 +77,7 @@ It is important to keep track of the tags being used by the team. As you will se
 
     - Here `<<token_name>>` and `<<token_value>>` are your team's `token_name` and `token_value`.
 
-    - > If you are using Unix/Mac, you might want to utilise the helper function `make login` but make sure that you have `RL_TOKEN_NAME` and `RL_TOKEN` environmental variables set as your team's `token_name` and `token_value` respectively.
+    > If you are using Unix/Mac, you might want to utilise the helper function `make login` but make sure that you have `RL_TOKEN_NAME` and `RL_TOKEN` environmental variables set as your team's `token_name` and `token_value` respectively.
 
 - Push the image to the container registry
 
@@ -79,8 +87,7 @@ It is important to keep track of the tags being used by the team. As you will se
 
     - For example, team_test would submit their panther agent using the following command `docker push turingrldsg.azurecr.io/team_test:panther_latest`
 
-
-    - > Again, if you are using Unix/Mac, you might want to use the helper functions `make pelican_push` or `make panther_push` but make sure that you have the `RL_TEAM_ID` environmental variable set as your team's name. If you are not sure what it should be, please check with your facilitator. The format is "team_X" where X is your teams number, for example "team_1", "team_2", etc.
+    > Again, if you are using Unix/Mac, you might want to use the helper functions `make pelican_push` or `make panther_push` but make sure that you have the `RL_TEAM_ID` environmental variable set as your team's name. If you are not sure what it should be, please check with your facilitator. The format is "team_X" where X is your teams number, for example "team_1", "team_2", etc.
 
 
 
